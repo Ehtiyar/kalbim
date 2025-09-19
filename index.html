@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betül'ün Kişisel Takvimi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌸 Betül'ün Kişisel Takvimi 🌸</h1>
+            <p class="subtitle">Regl ve Aşı Takvimin</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="period">Regl Takvimi</button>
+            <button class="tab-btn" data-tab="vaccine">Deposilin Aşı Döngüsü</button>
+        </nav>
+
+        <!-- Regl Takvimi Bölümü -->
+        <div id="period" class="tab-content active">
+            <div class="period-section">
+                <div class="period-info">
+                    <h2>Regl Takvimi</h2>
+                    <div class="cycle-info">
+                        <div class="info-card">
+                            <h3>Son Regl</h3>
+                            <input type="date" id="lastPeriod" class="date-input">
+                        </div>
+                        <div class="info-card">
+                            <h3>Döngü Süresi</h3>
+                            <input type="number" id="cycleLength" value="28" min="21" max="35" class="number-input">
+                            <span>gün</span>
+                        </div>
+                        <div class="info-card">
+                            <h3>Regl Süresi</h3>
+                            <input type="number" id="periodLength" value="5" min="3" max="7" class="number-input">
+                            <span>gün</span>
+                        </div>
+                    </div>
+                    <button id="savePeriod" class="save-btn">Kaydet</button>
+                </div>
+
+                <div class="calendar-section">
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="nav-btn">‹</button>
+                        <h3 id="currentMonth"></h3>
+                        <button id="nextMonth" class="nav-btn">›</button>
+                    </div>
+                    <div class="calendar" id="calendar"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Deposilin Aşı Döngüsü Bölümü -->
+        <div id="vaccine" class="tab-content">
+            <div class="vaccine-section">
+                <h2>Deposilin Aşı Döngüsü</h2>
+                <div class="deposilin-info">
+                    <div class="info-card">
+                        <h3>Son Aşı Tarihi</h3>
+                        <input type="date" id="lastDeposilin" class="date-input">
+                    </div>
+                    <div class="info-card">
+                        <h3>Döngü Süresi</h3>
+                        <span class="cycle-info-text">Her ay (30 gün)</span>
+                    </div>
+                    <button id="saveDeposilin" class="save-btn">Kaydet</button>
+                </div>
+
+                <div class="deposilin-calendar">
+                    <div class="calendar-header">
+                        <button id="prevMonthDeposilin" class="nav-btn">‹</button>
+                        <h3 id="currentMonthDeposilin"></h3>
+                        <button id="nextMonthDeposilin" class="nav-btn">›</button>
+                    </div>
+                    <div class="calendar" id="deposilinCalendar"></div>
+                </div>
+
+                <div class="medication-reminder">
+                    <h3>💊 İlaç Yazdırma Hatırlatıcısı</h3>
+                    <div class="reminder-cards">
+                        <div class="reminder-card">
+                            <h4>Sonraki Aşı</h4>
+                            <p id="nextDeposilin"></p>
+                        </div>
+                        <div class="reminder-card">
+                            <h4>İlaç Yazdırma Tarihi</h4>
+                            <p id="medicationDate"></p>
+                        </div>
+                        <div class="reminder-card">
+                            <h4>Kalan Gün</h4>
+                            <p id="daysRemaining"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="deposilin-history">
+                    <h3>Aşı Geçmişi</h3>
+                    <div id="deposilinHistory" class="history-cards"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
